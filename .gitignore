@@ -3,6 +3,7 @@
 .dev.vars
 .env
 .env.local
+.env.docker
 bundled
 node_modules
 wrangler.toml
