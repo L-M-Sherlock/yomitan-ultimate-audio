@@ -1,0 +1,17 @@
+services:
+  yomitan-audio:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8787:8787"
+    env_file:
+      - .env.docker
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8787
+      AUDIO_DATA_PATH: /app/data
+      DB_PATH: /app/db/yomitan-audio.db
+      SQL_PATH: /app/data/entry_and_pitch_db.sql
+    volumes:
+      - ./data:/app/data
+      - ./data-db:/app/db

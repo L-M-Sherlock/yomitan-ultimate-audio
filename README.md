@@ -67,6 +67,25 @@ If authentication is disabled, omit the `apiKey` parameter.
 - TTS is optional. Set `AWS_POLLY_ENABLED=false` to disable it.
 - You can override the SQL path used for initialization with `SQL_PATH`.
 
+## Docker
+
+Create the Docker environment file and start the service:
+
+```
+cp .env.docker.example .env.docker
+# Edit .env.docker and set API_KEYS (and AWS credentials if TTS is enabled)
+docker compose --env-file .env.docker up -d --build
+```
+
+The Compose service uses `restart: unless-stopped`, keeps audio data in `data/` and the SQLite database in `data-db/`, and listens on `127.0.0.1:8787` on the host. Check the service with:
+
+```
+docker compose --env-file .env.docker ps
+docker compose --env-file .env.docker logs -f
+```
+
+Stop it with `docker compose --env-file .env.docker stop`. The existing database is used as-is; do not run `npm run db:init` unless you intentionally want to initialize a database from SQL.
+
 ## macOS background service (launchd)
 
 Create and load the agent (one-time setup):
